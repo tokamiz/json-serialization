@@ -138,7 +138,7 @@ Du arbeitest an einem **Online-Shop** und musst einen Warenkorb mit JSON seriali
 - Serialisiere den gesamten Warenkorb zu JSON
 - Deserialisiere ihn wieder zurück zu einem ShoppingCart-Objekt
 - Gib sowohl das JSON als auch den rekonstruierten Warenkorb aus
-
+### die Lösung ist in der Datei 'commerce.dart' dargestellt
 
 ## Fehlerbehandlung und robuste JSON-Verarbeitung
 
