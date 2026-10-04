@@ -69,7 +69,7 @@ String serverResponse = '{"taskTitle":"Projekt abschließen","priority":1,"isCom
 ```
 
 **Konvertiere ihn zurück zu einer Map** mit `jsonDecode()` und greife auf jeden einzelnen Wert zu. Gib alle Werte einzeln formatiert aus (z.B. "Aufgabe: Projekt abschließen").
-
+### die Lösung ist in der Datei 'tasks.dart' dargestellt
 
 ## Playlist-Manager mit JSON-Serialization
 
@@ -99,7 +99,7 @@ Du entwickelst einen **Playlist-Manager** für eine Musik-App. **Erstelle eine v
 - **Simuliere das Empfangen von Song-Daten vom Server:**
 Erstelle einen JSON-String für einen Song und konvertiere ihn zurück zu einem `Song`-Objekt.
 Beweise, dass die Konvertierung funktioniert, indem du das rekonstruierte Objekt ausgibst.
-
+### die Lösung ist in der Datei 'music.dart' dargestellt
 
 ## E-Commerce Warenkorb mit komplexer JSON-Struktur
 
