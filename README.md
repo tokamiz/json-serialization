@@ -18,12 +18,13 @@ String jsonA = '''
 ''';
 
 // JSON String B  
+// Ein ungültiges JSON
 String jsonB = '''
 {
-  songTitle: "Hotel California",
-  'artist': "Eagles",
+  songTitle: "Hotel California",  // songTitle soll in Anführungszeichen sein.
+  'artist': "Eagles", // artist soll in den doppelten Anführungszeichen sein.
   "duration": 391,
-  "isPopular": true,
+  "isPopular": true, // kein Komma ist am Ende des JSONs nötig.
 }
 ''';
 
@@ -43,9 +44,22 @@ String jsonC = '''
 - **Identifiziere alle Syntaxfehler** in den JSON-Strings A, B und C.
 Erkläre für jeden Fehler, warum er ungültig ist.
 
+Das 'jsonB' ist ein ungültiges JSON.
+Alle Schlüssel sollen in den doppelten Anführungszeichen dargestellt. Deswegen songTitle und 'artist' liefern Fehler.
+Kein Komma ist am Ende des JSONs nötig.
+
 
 - **Korrigiere den fehlerhaften JSON-String B**, sodass er gültiges JSON wird.
 Schreibe den vollständig korrigierten String auf.
+
+```dart
+{
+  "songTitle": "Hotel California",  
+  "artist": "Eagles",
+  "duration": 391,
+  "isPopular": true
+}
+```
 
 
 ## Grundlegende JSON-Operationen implementieren
@@ -180,7 +194,7 @@ String problematicJson = '''
 - Bei Fehlern: Gib eine leere Liste zurück und print eine Fehlermeldung
 
 **Teste die Funktion** mit einem JSON-Array von 2-3 Benutzern.
-
+### die Lösung ist in der Datei 'user.dart' dargestellt
 
 ## Abgabe
 
