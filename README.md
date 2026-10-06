@@ -45,7 +45,7 @@ String jsonC = '''
 Erkläre für jeden Fehler, warum er ungültig ist.
 
 Das 'jsonB' ist ein ungültiges JSON.
-Alle Schlüssel sollen in den doppelten Anführungszeichen dargestellt. Deswegen songTitle und 'artist' liefern Fehler.
+Alle Schlüssel sollen in den doppelten Anführungszeichen dargestellt werden. Deswegen songTitle und 'artist' liefern Fehler.
 Kein Komma ist am Ende des JSONs nötig.
 
 
