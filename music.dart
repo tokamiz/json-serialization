@@ -32,7 +32,8 @@ void main() {
     playCount: 4,
   );
 
-  String serverSongString = '{"title":"Horizont","artist":"Udo Lindenberg","album":"Horizont","duration":237,"genre":"Pop-Rock","isLiked":true,"playCount":5}';
+  String serverSongString =
+      '{"title":"Horizont","artist":"Udo Lindenberg","album":"Horizont","duration":237,"genre":"Pop-Rock","isLiked":true,"playCount":5}';
 
   String novemberRainString = jsonEncode(novemberRain.toJson());
   print('novemberRainString: $novemberRainString');
@@ -117,4 +118,4 @@ class Song {
 String formatTime(int seconds) {
   final d = Duration(seconds: seconds);
   return '${d.inMinutes.toString().padLeft(2, '0')}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
-}   
+}

@@ -13,7 +13,6 @@ void main() {
   String usersArrayString = '''[
     {
       "id": 1,
-      "name": "Judith Smith",
       "email": "jsmith@google.com",
       "age": 22,
       "isActive": false
