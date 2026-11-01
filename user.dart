@@ -16,7 +16,7 @@ void main() {
       "name": "Judith Smith",
       "email": "jsmith@google.com",
       "age": 22,
-      "isActive": true
+      "isActive": false
     },
     {
       "id": 2,
@@ -27,7 +27,7 @@ void main() {
     {
       "id": 3,
       "name": "Sofia Pfeiffer",
-      "isActive": true
+      "isActive": false
     }
   ]
   ''';
@@ -36,16 +36,20 @@ void main() {
   User userObject = User.fromJson(userMap);
   print("User: ${userObject.toString()}");
   print("");
+  List<User> errorUser = parseUserList(problematicJson);
+  print(errorUser.toString());
+
+  print("----------------------------------------------");
 
   List<User> users = parseUserList(usersArrayString);
 
   if (users.length > 0) {
     for (User user in users) {
-      if (user.name != 'Unbekannt') {
         print(user.toString());
-      }
+        print("");
     }
   }
+  print("----------------------------------------------");
 }
 
 class User {
@@ -75,15 +79,16 @@ class User {
 
   factory User.fromJson(Map<String, dynamic> json) {
     print("print: $json");
+    print("");
     try {
       return User(
         id: json['id'] as int,
         name: json['name'] as String,
-        email: json['email'] as String?,
-        age: json['age'] as int?,
+        email: json['email'] as String? ?? "muster@gmail.com",
+        age: json['age'] as int? ?? 18,
         isActive: json['isActive'] as bool? ?? true,
       );
-    } catch (e, stackTrace) {
+    } catch (e) {
       if (!json.containsKey('name') || json['name'] == null) {
         print("Name darf nicht fehlen oder leer sein!");
       } else if (!json.containsKey('id') || json['id'] == null) {
@@ -93,8 +98,9 @@ class User {
       } else {
         print("Ein falscher Typ von einem Attribute!");
       }
-      return User(id: 0, name: 'Unbekannt', isActive: false);
+      return parseUserList(json.toString()).first;
     }
+  
   }
 
   @override
@@ -115,8 +121,10 @@ List<User> parseUserList(String jsonString) {
     List<User> users = List<User>.from(
       decodedJson.map((user) => User.fromJson(user as Map<String, dynamic>)),
     );
+
+    print("users: $users");
     return users;
-  } catch (e, stackTrace) {
+  } catch (e) {
     print(e);
     return [];
   }
