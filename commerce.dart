@@ -79,7 +79,7 @@ class Product {
     return Product(
       id: json['id'] as int,
       name: json['name'] as String,
-      price: json['price'] as double,
+      price: (json['price'] as num).toDouble(),
       category: json['category'] as String,
       inStock: json['inStock'] as bool,
     );
@@ -107,31 +107,14 @@ class CartItem {
 class ShoppingCart {
   List<CartItem> items;
   String customerName;
-  double _totalValue = 0.0;
+  double totalValue = 0.0;
 
   ShoppingCart({required this.items, required this.customerName});
-
-  double get totalValue {
-    if (items.isEmpty) {
-      return 0.0;
-    } else {
-      String sum = items
-          .map((item) => item.quantity * item.product.price)
-          .reduce((value, element) => value + element)
-          .toStringAsFixed(2);
-      return double.parse(sum);
-    }
-  }
-
-  set totalValue(var value) {
-    _totalValue = value;
-  }
 
   Map<String, dynamic> toJson() {
     return {
       'items': items.map((item) => item.toJson()).toList(),
       'customerName': customerName,
-      'totalValue': totalValue.toStringAsFixed(2),
     };
   }
 
@@ -143,9 +126,9 @@ class ShoppingCart {
       customerName: json['customerName'] as String,
     );
 
-    cart.totalValue = json['totalValue'] is String
-        ? double.parse(json['totalValue'] as String)
-        : (json['totalValue'] as num).toDouble();
+    cart.totalValue = cart.items
+        .map((item) => item.quantity * item.product.price)
+        .fold(cart.totalValue, (value, element) => value + element);
     return cart;
   }
 
@@ -154,9 +137,9 @@ class ShoppingCart {
     String itemsDescriptions = items
         .map(
           (item) =>
-              '\nProdukt: "${item.product.name}" Preis: "${item.product.price}" Kategorie: "${item.product.category}"',
+              '\nProdukt: "${item.product.name}" Preis: "${item.product.price}€" Kategorie: "${item.product.category}"',
         )
         .join(' ');
-    return '$customerName hat folgende Produkte bestellt: ${itemsDescriptions} \nGesamtsumme: $totalValue';
+    return '$customerName hat folgende Produkte bestellt: ${itemsDescriptions} \nGesamtsumme: ${totalValue.toStringAsFixed(2)}€';
   }
 }

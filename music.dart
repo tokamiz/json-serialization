@@ -7,7 +7,7 @@ void main() {
   Song novemberRain = Song(
     title: 'November Rain',
     artist: 'GunsNRoses',
-    album: 'Use Your Illusions I',
+    album: 'Use Your Illusion I',
     duration: 517,
     genre: 'Rock',
     isLiked: true,
@@ -15,7 +15,7 @@ void main() {
   );
   Song nothing = Song(
     title: 'Nothing else matters',
-    artist: 'Mettalica',
+    artist: 'Metallica',
     album: 'Black album',
     duration: 386,
     genre: 'Rock',
